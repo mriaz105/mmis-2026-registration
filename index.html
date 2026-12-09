@@ -107,7 +107,7 @@ footer{text-align:center;color:#8e86a5;font-size:11px;margin-top:20px}
   IMPORTANT: Paste your deployed Google Apps Script Web App URL below.
   Deploy Apps Script as: Execute as ME; Who has access: Anyone.
 */
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxGGvikYM9s7beEsqDGioklrBpvP25EOxb7Z6ZDsPT4s98w3TLeXPtVAau2poVa0tCH/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzR4G_P9sojIYCvQ51UaOCOSDt-B1roVcdiqPuUqa4_ms-A8zih28HaoZ4YlB4AIMQEmg/exec";
 const MAX_ORIGINAL_PHOTO_MB = 8;
 let selectedPhotoDataUrl = "";
 let currentPassId = "";
@@ -242,7 +242,7 @@ function receiveServerMessage(event) {
 form.addEventListener("submit", event => {
   event.preventDefault();
   clearStatus();
-  if (GOOGLE_SCRIPT_URL.includes("PASTE_YOUR")) {
+  if (GOOGLE_SCRIPT_URL.includes("https://script.google.com/macros/s/AKfycbzR4G_P9sojIYCvQ51UaOCOSDt-B1roVcdiqPuUqa4_ms-A8zih28HaoZ4YlB4AIMQEmg/exec")) {
     showStatus("The website is not connected yet. Add your deployed Apps Script Web App URL in the HTML file.", "error");
     return;
   }
