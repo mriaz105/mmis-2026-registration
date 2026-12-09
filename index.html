@@ -280,22 +280,40 @@ form.addEventListener("submit", event => {
   iframe.addEventListener("load",onLoad,{once:true});
 
   const postForm = document.createElement("form");
-  postForm.method = "POST";
-  postForm.action = "https://script.google.com/macros/s/AKfycbzR4G_P9sojIYCvQ51UaOCOSDt-B1roVcdiqPuUqa4_ms-A8zih28HaoZ4YlB4AIMQEmg/exec";
-  postForm.target = "gasResponseFrame";
-  postForm.style.display = "none";
-  const payload = {
-    name:currentRegistrant.name, phone:currentRegistrant.phone,
-    email:currentRegistrant.email, degree:currentRegistrant.degree,
-    university:currentRegistrant.university, interests:currentRegistrant.interests,
-    photoDataUrl:currentRegistrant.photoDataUrl, website:""
-  };
-  const input = document.createElement("input");
-  input.type = "hidden"; input.name = "payload"; input.value = JSON.stringify(payload);
-  postForm.appendChild(input); document.body.appendChild(postForm);
-  window.addEventListener("message",receiveServerMessage);
-  postForm.submit();
+ 
+postForm.method = "POST";
+postForm.action = "https://script.google.com/macros/s/AKfycbzR4G_P9sojIYCvQ51UaOCOSDt-B1roVcdiqPuUqa4_ms-A8zih28HaoZ4YlB4AIMQEmg/exec";
+postForm.target = "gasResponseFrame";
+postForm.style.display = "none";
+
+const payload = {
+  name: currentRegistrant.name,
+  phone: currentRegistrant.phone,
+  email: currentRegistrant.email,
+  degree: currentRegistrant.degree,
+  university: currentRegistrant.university,
+  interests: currentRegistrant.interests,
+  photoDataUrl: currentRegistrant.photoDataUrl,
+  website: ""
+};
+
+const input = document.createElement("input");
+input.type = "hidden";
+input.name = "payload";
+input.value = JSON.stringify(payload);
+
+postForm.appendChild(input);
+document.body.appendChild(postForm);
+
+window.addEventListener("message", receiveServerMessage);
+
+postForm.submit();
+
+// Remove the form after the browser has started the submission.
+setTimeout(() => {
   postForm.remove();
+}, 1000);
+
   // If Apps Script does not respond (e.g. wrong deployment URL), restore the button.
   window.setTimeout(() => {
     if (submitBtn.disabled) {
